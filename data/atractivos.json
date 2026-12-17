@@ -1,0 +1,457 @@
+[
+  {
+    "id": "cascada-magica",
+    "nombre": "Cascada Mágica",
+    "tipo": "cascada",
+    "canton_id": "el-chaco",
+    "ubicacion": "El Chaco, Napo",
+    "lat": -0.345,
+    "lng": -77.812,
+    "rating": 4.9,
+    "destacado": true,
+    "destino_top": true,
+    "descripcion_corta": "Mística caída de agua rodeada de espesura verde",
+    "descripcion_larga": "Cascada Mágica es una caída de agua de aproximadamente 40 metros ubicada en El Chaco, Napo, rodeada de bosque húmedo montano y con alto nivel de conservación, ideal para actividades como fotografía y observación de la naturaleza.",
+    "distancia_km": 3.7,
+    "tiempo_min": 55,
+    "etiquetas": [
+      "Cascada",
+      "Fácil Acceso",
+      "Agua Cristalina"
+    ],
+    "actividades": [
+      "Senderismo",
+      "Natación",
+      "Fotografía"
+    ],
+    "calidad_agua": "Excelente",
+    "apta_bano": true,
+    "conservacion_pct": 92,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Pure Spring",
+    "dificultad": "baja",
+    "parametros_agua": {
+      "ph": 7.2,
+      "temperatura_c": 14.5,
+      "oxigeno_disuelto_mg_l": 8.6,
+      "turbidez_ntu": 1.8
+    },
+    "imagen": "img_cascada_magica.png"
+  },
+  {
+    "id": "laguna-papallacta",
+    "nombre": "Laguna de Papallacta",
+    "tipo": "laguna",
+    "canton_id": "quijos",
+    "ubicacion": "Quijos, Napo",
+    "lat": -0.3667,
+    "lng": -78.15,
+    "rating": 4.9,
+    "destacado": true,
+    "destino_top": false,
+    "descripcion_corta": "Laguna de origen glaciar rodeada de páramo andino",
+    "descripcion_larga": "Es una laguna de origen glaciar rodeada de páramo andino, reconocida por sus aguas cristalinas, paisajes naturales y actividades como caminatas, avistamiento de aves y relajación en aguas termales.",
+    "distancia_km": 4.8,
+    "tiempo_min": 72,
+    "etiquetas": [
+      "Laguna",
+      "Aguas Termales",
+      "Eco-Certificado"
+    ],
+    "actividades": [
+      "Senderismo",
+      "Fotografía",
+      "Aves"
+    ],
+    "calidad_agua": "Excelente",
+    "apta_bano": true,
+    "conservacion_pct": 95,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Pure Spring",
+    "dificultad": "media",
+    "parametros_agua": {
+      "ph": 7.0,
+      "temperatura_c": 11.2,
+      "oxigeno_disuelto_mg_l": 9.1,
+      "turbidez_ntu": 2.0
+    },
+    "imagen": "img_papallacta.png"
+  },
+  {
+    "id": "cascada-del-duende",
+    "nombre": "Cascada del Duende",
+    "tipo": "cascada",
+    "canton_id": "quijos",
+    "ubicacion": "Quijos, Napo",
+    "lat": -0.49,
+    "lng": -77.82,
+    "rating": 4.8,
+    "destacado": false,
+    "destino_top": false,
+    "descripcion_corta": "Cascada rodeada de vegetación nativa y leyendas locales",
+    "descripcion_larga": "Cascada del Duende es un atractivo natural rodeado de vegetación andina y formaciones rocosas, reconocido por sus aguas limpias y transparentes, ideales para actividades como natación, fotografía y turismo de aventura.",
+    "distancia_km": 5.2,
+    "tiempo_min": 90,
+    "etiquetas": [
+      "Cascada"
+    ],
+    "actividades": [
+      "Natación",
+      "Fotografía",
+      "Aventura"
+    ],
+    "calidad_agua": "Excelente",
+    "apta_bano": true,
+    "conservacion_pct": 88,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Pure Spring",
+    "dificultad": "media",
+    "parametros_agua": {
+      "ph": 7.1,
+      "temperatura_c": 13.8,
+      "oxigeno_disuelto_mg_l": 8.4,
+      "turbidez_ntu": 2.5
+    },
+    "imagen": "img_duende.png"
+  },
+  {
+    "id": "cascada-la-escondida",
+    "nombre": "Cascada La Escondida",
+    "tipo": "cascada",
+    "canton_id": "quijos",
+    "ubicacion": "Quijos, Napo",
+    "lat": -0.51,
+    "lng": -77.85,
+    "rating": 4.7,
+    "destacado": false,
+    "destino_top": false,
+    "descripcion_corta": "Cascada rodeada de bosque montano y abundante vegetación",
+    "descripcion_larga": "Cascada La Escondida es una cascada rodeada de bosque montano y abundante vegetación nativa, reconocida por sus aguas limpias y su entorno ideal para caminatas, fotografía y contacto con la naturaleza.",
+    "distancia_km": 6.1,
+    "tiempo_min": 105,
+    "etiquetas": [
+      "Cascada",
+      "Eco-Certificado"
+    ],
+    "actividades": [
+      "Senderismo",
+      "Fotografía"
+    ],
+    "calidad_agua": "Excelente",
+    "apta_bano": false,
+    "conservacion_pct": 90,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Pure Spring",
+    "dificultad": "media",
+    "parametros_agua": {
+      "ph": 6.9,
+      "temperatura_c": 14.0,
+      "oxigeno_disuelto_mg_l": 8.0,
+      "turbidez_ntu": 4.5
+    },
+    "imagen": "img_escondida.png"
+  },
+  {
+    "id": "cascada-la-libertad",
+    "nombre": "Cascada La Libertad",
+    "tipo": "cascada",
+    "canton_id": "gonzalo-pizarro",
+    "ubicacion": "Gonzalo Pizarro, Sucumbíos",
+    "lat": 0.16,
+    "lng": -77.46,
+    "rating": 4.8,
+    "destacado": false,
+    "destino_top": false,
+    "descripcion_corta": "Hermosa cascada de aguas claras rodeada de bosque húmedo",
+    "descripcion_larga": "Hermosa cascada de aguas claras rodeada de bosque húmedo y formaciones rocosas. Perfecta para natación, fotografía y actividades de aventura en la Amazonía ecuatoriana.",
+    "distancia_km": 7.3,
+    "tiempo_min": 120,
+    "etiquetas": [
+      "Cascada",
+      "Eco-Certificado"
+    ],
+    "actividades": [
+      "Natación",
+      "Fotografía",
+      "Aventura"
+    ],
+    "calidad_agua": "Excelente",
+    "apta_bano": true,
+    "conservacion_pct": 91,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Pure Spring",
+    "dificultad": "alta",
+    "parametros_agua": {
+      "ph": 7.3,
+      "temperatura_c": 16.5,
+      "oxigeno_disuelto_mg_l": 8.2,
+      "turbidez_ntu": 3.0
+    },
+    "imagen": "img_la_libertad.png"
+  },
+  {
+    "id": "rio-quijos",
+    "nombre": "Río Quijos",
+    "tipo": "rio",
+    "canton_id": "quijos",
+    "ubicacion": "Quijos, Napo",
+    "lat": -0.45,
+    "lng": -77.78,
+    "rating": 4.8,
+    "destacado": false,
+    "destino_top": false,
+    "descripcion_corta": "Río amazónico ideal para kayak y deportes acuáticos",
+    "descripcion_larga": "Importante río amazónico de aguas claras y tranquilas, reconocido por actividades de kayak, recreación y contacto con el entorno natural.",
+    "distancia_km": 2.1,
+    "tiempo_min": 45,
+    "etiquetas": [
+      "Río",
+      "Kayak"
+    ],
+    "actividades": [
+      "Kayak",
+      "Aventura",
+      "Fotografía"
+    ],
+    "calidad_agua": "Excelente",
+    "apta_bano": false,
+    "conservacion_pct": 89,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Active Flow",
+    "dificultad": "media",
+    "parametros_agua": {
+      "ph": 7.4,
+      "temperatura_c": 15.5,
+      "oxigeno_disuelto_mg_l": 8.8,
+      "turbidez_ntu": 5.5
+    },
+    "imagen": "img_rio_quijos.png"
+  },
+  {
+    "id": "lago-kary-kucha",
+    "nombre": "Lago Kary Kucha",
+    "tipo": "laguna",
+    "canton_id": "cascales",
+    "ubicacion": "Cascales, Sucumbíos",
+    "lat": 0.19,
+    "lng": -77.02,
+    "rating": 4.7,
+    "destacado": false,
+    "destino_top": false,
+    "descripcion_corta": "Lago de aguas transparentes rodeado de montañas",
+    "descripcion_larga": "Lago de aguas transparentes rodeado de montañas y vegetación natural, ideal para fotografía de paisajes, recreación y observación de fauna silvestre.",
+    "distancia_km": 4.5,
+    "tiempo_min": 80,
+    "etiquetas": [
+      "Laguna",
+      "Aventura"
+    ],
+    "actividades": [
+      "Fotografía",
+      "Senderismo"
+    ],
+    "calidad_agua": "Buena",
+    "apta_bano": true,
+    "conservacion_pct": 87,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Pure Spring",
+    "dificultad": "media",
+    "parametros_agua": {
+      "ph": 7.0,
+      "temperatura_c": 23.5,
+      "oxigeno_disuelto_mg_l": 7.2,
+      "turbidez_ntu": 6.0
+    },
+    "imagen": "img_kary_kucha.png"
+  },
+  {
+    "id": "laguna-lago-agrio",
+    "nombre": "Laguna Lago Agrio",
+    "tipo": "laguna",
+    "canton_id": "lago-agrio",
+    "ubicacion": "Lago Agrio, Sucumbíos",
+    "lat": 0.09,
+    "lng": -76.88,
+    "rating": 4.8,
+    "destacado": false,
+    "destino_top": true,
+    "descripcion_corta": "Recurso hídrico de alto potencial turístico",
+    "descripcion_larga": "Es un recurso hídrico de alto potencial turístico, caracterizado por su entorno natural bien conservado, ideal para actividades recreativas, fotografía y pesca deportiva.",
+    "distancia_km": 3.2,
+    "tiempo_min": 60,
+    "etiquetas": [
+      "Laguna",
+      "Destino Top"
+    ],
+    "actividades": [
+      "Pesca",
+      "Fotografía",
+      "Recreación"
+    ],
+    "calidad_agua": "Buena",
+    "apta_bano": true,
+    "conservacion_pct": 85,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Pure Spring",
+    "dificultad": "baja",
+    "parametros_agua": {
+      "ph": 7.1,
+      "temperatura_c": 25.0,
+      "oxigeno_disuelto_mg_l": 7.0,
+      "turbidez_ntu": 7.5
+    },
+    "imagen": "img_laguna_lago_agrio.png"
+  },
+  {
+    "id": "laguna-julio-martin",
+    "nombre": "Laguna Julio Martín",
+    "tipo": "laguna",
+    "canton_id": "lago-agrio",
+    "ubicacion": "Lago Agrio, Sucumbíos",
+    "lat": 0.1,
+    "lng": -76.91,
+    "rating": 4.6,
+    "destacado": false,
+    "destino_top": false,
+    "descripcion_corta": "Laguna rodeada de naturaleza amazónica",
+    "descripcion_larga": "Laguna rodeada de naturaleza amazónica, perfecta para actividades de aventura, recreación y contacto con el entorno natural.",
+    "distancia_km": 5.8,
+    "tiempo_min": 95,
+    "etiquetas": [
+      "Laguna",
+      "Aventura"
+    ],
+    "actividades": [
+      "Senderismo",
+      "Fotografía"
+    ],
+    "calidad_agua": "Buena",
+    "apta_bano": true,
+    "conservacion_pct": 86,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Pure Spring",
+    "dificultad": "media",
+    "parametros_agua": {
+      "ph": 7.2,
+      "temperatura_c": 24.5,
+      "oxigeno_disuelto_mg_l": 7.1,
+      "turbidez_ntu": 6.8
+    },
+    "imagen": "img_julio_martin.png"
+  },
+  {
+    "id": "cuenca-rio-cuyabeno",
+    "nombre": "Cuenca del Río Cuyabeno",
+    "tipo": "rio",
+    "canton_id": "cuyabeno",
+    "ubicacion": "Cuyabeno, Sucumbíos",
+    "lat": -0.005,
+    "lng": -76.19,
+    "rating": 4.9,
+    "destacado": true,
+    "destino_top": true,
+    "descripcion_corta": "Cuenca amazónica con paisajes naturales únicos",
+    "descripcion_larga": "Extensa cuenca amazónica con paisajes naturales únicos y gran riqueza ecológica. Ideal para actividades recreativas, observación de fauna y experiencias de turismo sostenible.",
+    "distancia_km": 12.5,
+    "tiempo_min": 180,
+    "etiquetas": [
+      "Río",
+      "Eco-Certificado",
+      "Destino Top"
+    ],
+    "actividades": [
+      "Kayak",
+      "Aves",
+      "Fotografía"
+    ],
+    "calidad_agua": "Excelente",
+    "apta_bano": true,
+    "conservacion_pct": 96,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Active Flow",
+    "dificultad": "alta",
+    "parametros_agua": {
+      "ph": 6.8,
+      "temperatura_c": 25.5,
+      "oxigeno_disuelto_mg_l": 7.6,
+      "turbidez_ntu": 8.0
+    },
+    "imagen": "img_cuyabeno_rio.png"
+  },
+  {
+    "id": "cuenca-rio-putumayo",
+    "nombre": "Cuenca del Río Putumayo",
+    "tipo": "rio",
+    "canton_id": "putumayo",
+    "ubicacion": "Putumayo, Sucumbíos",
+    "lat": 0.12,
+    "lng": -75.86,
+    "rating": 4.8,
+    "destacado": false,
+    "destino_top": false,
+    "descripcion_corta": "Importante cuenca amazónica rodeada de biodiversidad",
+    "descripcion_larga": "Importante cuenca amazónica rodeada de biodiversidad y paisajes naturales, ideal para actividades recreativas, observación de fauna y turismo sostenible.",
+    "distancia_km": 15.2,
+    "tiempo_min": 210,
+    "etiquetas": [
+      "Río",
+      "Eco-Certificado"
+    ],
+    "actividades": [
+      "Kayak",
+      "Pesca",
+      "Fotografía"
+    ],
+    "calidad_agua": "Buena",
+    "apta_bano": false,
+    "conservacion_pct": 88,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Active Flow",
+    "dificultad": "alta",
+    "parametros_agua": {
+      "ph": 6.7,
+      "temperatura_c": 26.0,
+      "oxigeno_disuelto_mg_l": 6.8,
+      "turbidez_ntu": 12.0
+    },
+    "imagen": "img_putumayo_rio.png"
+  },
+  {
+    "id": "laguna-grande-cuyabeno",
+    "nombre": "Laguna Grande",
+    "tipo": "laguna",
+    "canton_id": "cuyabeno",
+    "ubicacion": "Cuyabeno, Sucumbíos",
+    "lat": -0.01,
+    "lng": -76.2,
+    "rating": 4.7,
+    "destacado": false,
+    "destino_top": false,
+    "descripcion_corta": "Laguna icónica de la Reserva Faunística Cuyabeno",
+    "descripcion_larga": "Laguna Grande es el espejo de agua más emblemático de la Reserva Faunística Cuyabeno, rodeada de bosque amazónico inundable. Famosa por sus atardeceres, avistamiento de delfines rosados, caimanes y aves acuáticas. Ideal para canotaje silencioso, observación de fauna y nadar bajo supervisión.",
+    "distancia_km": 8.4,
+    "tiempo_min": 140,
+    "etiquetas": [
+      "Laguna",
+      "Eco-Certificado"
+    ],
+    "actividades": [
+      "Kayak",
+      "Aves",
+      "Fotografía"
+    ],
+    "calidad_agua": "Buena",
+    "apta_bano": true,
+    "conservacion_pct": 90,
+    "estado_conservacion": "Estado de protección alto",
+    "huella_hidrica": "Pure Spring",
+    "dificultad": "alta",
+    "parametros_agua": {
+      "ph": 6.5,
+      "temperatura_c": 26.5,
+      "oxigeno_disuelto_mg_l": 6.5,
+      "turbidez_ntu": 9.5
+    },
+    "imagen": "img_laguna_grande.png"
+  }
+]

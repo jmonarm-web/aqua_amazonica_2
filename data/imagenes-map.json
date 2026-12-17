@@ -1,0 +1,30 @@
+{
+  "_doc": "Mapeo de nombres simbólicos (definidos en cantones/atractivos/usuario-demo) → archivos WebP reales en assets/images/. Construido mediante inspección visual contra docs/screens-reference/*.webp. Refinar con _dev/imagenes-inspector.html.",
+
+  "img_quijos_hero.png":        "img_32c8b09efaf4.webp",
+  "img_chaco_hero.png":         "img_0c08c06426d4.webp",
+  "img_gonzalo_hero.png":       "img_8a891bc99b33.webp",
+  "img_cascales_hero.png":      "img_82fc950cd07b.webp",
+  "img_lago_agrio_hero.png":    "img_4e994889d1d5.webp",
+  "img_cuyabeno_hero.png":      "img_23fc8977cf20.webp",
+  "img_putumayo_hero.png":      "img_c377e8f97328.webp",
+
+  "img_cascada_magica.png":     "img_eda53a5237f7.webp",
+  "img_papallacta.png":         "img_ba9d282f7abf.webp",
+  "img_duende.png":             "img_b92f68647b13.webp",
+  "img_escondida.png":          "img_e1011a3f3b0a.webp",
+  "img_la_libertad.png":        "img_d99f980e28bd.webp",
+  "img_rio_quijos.png":         "img_4feada5fe884.webp",
+  "img_kary_kucha.png":         "img_c6df6b78cb0b.webp",
+  "img_laguna_lago_agrio.png":  "img_bff55fc97fc1.webp",
+  "img_julio_martin.png":       "img_670f63647dea.webp",
+  "img_cuyabeno_rio.png":       "img_ab8aa2595412.webp",
+  "img_putumayo_rio.png":       "img_c8c1d5685a33.webp",
+  "img_laguna_grande.png":      "laguna-grande-in-cuyabeno.webp",
+
+  "img_luisa.png":              "img_d2f76c16c555.webp",
+
+  "img_planificador_mapa.png":  "img_3643f003be80.webp",
+  "img_inicio_mapa.png":        "img_62472749c29b.webp",
+  "img_detalle_mapa.png":       "img_b04d90a090c2.webp"
+}

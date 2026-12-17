@@ -1,0 +1,37 @@
+[
+  {
+    "id": "clima-temporada-lluvias-2026",
+    "tipo": "clima",
+    "nivel": "warning",
+    "icono": "droplet",
+    "titulo": "Temporada de lluvias en la Ruta del Agua",
+    "mensaje": "Se prevén lluvias intensas en la región amazónica. Los caudales y senderos pueden variar; consulta el estado del acceso antes de viajar y lleva calzado adecuado.",
+    "alcance": "global",
+    "vigente_desde": "2026-05-01",
+    "vigente_hasta": "2026-12-31"
+  },
+  {
+    "id": "acceso-reserva-cuyabeno-2026",
+    "tipo": "acceso",
+    "nivel": "info",
+    "icono": "info",
+    "titulo": "Ingreso a la Reserva Cuyabeno",
+    "mensaje": "El acceso a la Reserva Faunística Cuyabeno requiere guía autorizado y registro previo. Planifica tu visita con una operadora certificada.",
+    "alcance": "canton",
+    "canton_id": "cuyabeno",
+    "vigente_desde": "2026-01-01",
+    "vigente_hasta": "2026-12-31"
+  },
+  {
+    "id": "clima-caudal-rio-quijos-2026",
+    "tipo": "clima",
+    "nivel": "danger",
+    "icono": "alert-triangle",
+    "titulo": "Caudal elevado en el Río Quijos",
+    "mensaje": "Nivel del río por encima de lo normal. Las actividades de kayak y baño se recomiendan solo con operador autorizado y supervisión. Verifica las condiciones del día.",
+    "alcance": "atractivo",
+    "atractivo_id": "rio-quijos",
+    "vigente_desde": "2026-05-01",
+    "vigente_hasta": "2026-12-31"
+  }
+]

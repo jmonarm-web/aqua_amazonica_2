@@ -1,0 +1,26 @@
+[
+  {
+    "id": "todos",
+    "nombre": "Todos",
+    "icono": "layers",
+    "color": "#003A51"
+  },
+  {
+    "id": "cascadas",
+    "nombre": "Cascadas",
+    "icono": "waterfall",
+    "color": "#16A34A"
+  },
+  {
+    "id": "rios",
+    "nombre": "Ríos",
+    "icono": "river",
+    "color": "#0369A1"
+  },
+  {
+    "id": "lagunas",
+    "nombre": "Lagunas",
+    "icono": "lake",
+    "color": "#2C694E"
+  }
+]

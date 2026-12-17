@@ -1,0 +1,55 @@
+<section class="canton screen-pad" x-data="{
+  get canton() {
+    const id = JSON.parse(this.$root.parentElement.dataset.params || '{}').id;
+    return $store.aqua.getCanton(id);
+  },
+  get atractivos() {
+    if (!this.canton) return [];
+    return $store.aqua.atractivosPorCanton(this.canton.id);
+  }
+}">
+  <template x-if="!canton">
+    <p class="mt-6">Cantón no encontrado.</p>
+  </template>
+
+  <template x-if="canton">
+    <div>
+      <!-- Card hero -->
+      <div class="canton__hero">
+        <img :src="canton.imagen_hero_url" :alt="canton.nombre" class="canton__hero-img" loading="eager"/>
+        <div class="canton__hero-overlay"></div>
+        <span class="chip chip--lime canton__pais-chip" x-text="canton.pais_chip"></span>
+        <h2 class="canton__hero-name" x-text="canton.nombre"></h2>
+      </div>
+
+      <!-- Lema y descripción -->
+      <h3 class="text-h3 mt-5" x-text="canton.lema"></h3>
+      <p class="text-body mt-3" x-text="canton.descripcion"></p>
+
+      <!-- Lista de atractivos -->
+      <div class="canton__lista mt-6">
+        <template x-for="a in atractivos" :key="a.id">
+          <a class="atractivo-list-card" :href="'#/atractivo/' + a.id">
+            <img :src="a.imagen_url" :alt="a.nombre" loading="lazy" decoding="async" class="atractivo-list-card__img"/>
+            <div class="atractivo-list-card__body">
+              <div class="flex items-center justify-between">
+                <h4 class="text-h4" x-text="a.nombre"></h4>
+                <svg class="icon icon-24" :class="'icon-' + a.tipo" aria-hidden="true">
+                  <use :href="'#icon-' + (a.tipo === 'cascada' ? 'droplet' : a.tipo === 'rio' ? 'waves' : 'leaf')"/>
+                </svg>
+              </div>
+              <p class="text-body-sm text-muted mt-2 clamp-3" x-text="a.descripcion_larga"></p>
+              <span class="btn btn--primary btn--full mt-3">Ver Más</span>
+            </div>
+          </a>
+        </template>
+      </div>
+
+      <!-- Banner eco-sostenible -->
+      <div class="canton__banner mt-6">
+        <svg class="icon icon-24" aria-hidden="true" style="color:var(--color-eco-bright)"><use href="#icon-leaf"/></svg>
+        <span>DESTINO ECO-SOSTENIBLE<br/><strong>CERTIFICADO</strong></span>
+      </div>
+    </div>
+  </template>
+</section>

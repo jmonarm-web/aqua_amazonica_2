@@ -1,0 +1,135 @@
+<section class="reporte screen-pad" x-data="{
+  lugarId: (() => {
+    const q = location.hash.includes('?') ? new URLSearchParams(location.hash.split('?')[1]) : null;
+    return q ? (q.get('lugar') || '') : '';
+  })(),
+  estado: 'normal',
+  descripcion: '',
+  fotoPreview: null,
+  fotoBlob: null,
+  enviando: false,
+
+  onFoto(e) {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) {
+      $store.aqua.toast({ message: 'La foto excede 5MB', type: 'error' });
+      return;
+    }
+    this.fotoBlob = f;
+    this.fotoPreview = URL.createObjectURL(f);
+  },
+  limpiarFoto() {
+    if (this.fotoPreview) URL.revokeObjectURL(this.fotoPreview);
+    this.fotoPreview = null;
+    this.fotoBlob = null;
+  },
+
+  async enviar() {
+    if (!this.lugarId) {
+      $store.aqua.toast({ message: 'Selecciona un lugar', type: 'error' });
+      return;
+    }
+    if (this.descripcion.trim().length < 10) {
+      $store.aqua.toast({ message: 'La descripción debe tener al menos 10 caracteres', type: 'error' });
+      return;
+    }
+    this.enviando = true;
+    try {
+      await window.AquaDB.api.guardarReporte({
+        lugar_id: this.lugarId,
+        estado: this.estado,
+        descripcion: this.descripcion.trim(),
+        foto_blob: this.fotoBlob || null
+      });
+      $store.aqua.toast({ message: 'Reporte enviado. ¡Gracias por tu contribución!', type: 'success', duration: 3500 });
+      // Reset
+      this.descripcion = '';
+      this.estado = 'normal';
+      this.limpiarFoto();
+      setTimeout(() => AquaRouter.go('/inicio'), 1200);
+    } catch (e) {
+      console.error(e);
+      $store.aqua.toast({ message: 'No se pudo guardar el reporte', type: 'error' });
+    } finally {
+      this.enviando = false;
+    }
+  }
+}">
+
+  <h1 class="text-h1 mt-3">Reportar Novedad</h1>
+  <p class="text-body text-muted mt-2">
+    Ayúdanos a mantener nuestros recursos hídricos compartiendo el estado actual de los lugares que visitas.
+  </p>
+
+  <!-- Card Lugar visitado -->
+  <div class="card card--soft mt-5">
+    <label class="reporte__label">Lugar visitado</label>
+    <div class="reporte__select-wrap mt-2">
+      <svg class="icon icon-20 reporte__select-icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+      <select class="reporte__select" x-model="lugarId" aria-label="Lugar">
+        <option value="">— Selecciona —</option>
+        <template x-for="a in $store.aqua.atractivos" :key="a.id">
+          <option :value="a.id" x-text="a.nombre"></option>
+        </template>
+      </select>
+    </div>
+  </div>
+
+  <!-- Card Estado del recurso -->
+  <div class="card card--soft mt-3">
+    <div class="flex items-center justify-between">
+      <label class="reporte__label">Estado del recurso</label>
+      <svg class="icon icon-16 text-muted" aria-hidden="true"><use href="#icon-info"/></svg>
+    </div>
+    <div class="reporte__estados mt-3">
+      <template x-for="tipo in $store.aqua.tiposReporte" :key="tipo.id">
+        <label class="radio-card"
+               :class="estado === tipo.id ? ('is-active--' + (tipo.id === 'normal' ? 'success' : tipo.id === 'leve' ? 'warning' : 'danger')) : ''">
+          <input type="radio" name="estado" :value="tipo.id" x-model="estado" class="sr-only"/>
+          <span class="radio-card__indicator">
+            <svg class="icon icon-16" aria-hidden="true">
+              <use :href="'#icon-' + (tipo.id === 'normal' ? 'check' : tipo.id === 'leve' ? 'alert-triangle' : 'alert-circle')"/>
+            </svg>
+          </span>
+          <span class="radio-card__label" x-text="tipo.label"></span>
+        </label>
+      </template>
+    </div>
+  </div>
+
+  <!-- Card Descripción -->
+  <div class="card card--soft mt-3">
+    <label class="reporte__label" for="reporte-desc">Descripción de la novedad</label>
+    <textarea id="reporte-desc" class="textarea mt-2" x-model="descripcion"
+              placeholder="Ej: Sendero bloqueado, nivel del agua muy alto, basura encontrada..."></textarea>
+  </div>
+
+  <!-- Card Evidencia fotográfica -->
+  <div class="card card--soft mt-3">
+    <label class="reporte__label">Evidencia fotográfica</label>
+
+    <template x-if="!fotoPreview">
+      <label class="dropzone mt-2">
+        <svg class="dropzone__icon icon icon-32" aria-hidden="true"><use href="#icon-camera"/></svg>
+        <span class="dropzone__title">Toca para subir una foto</span>
+        <span class="dropzone__hint">JPG, PNG o HEIC (máx. 5MB)</span>
+        <input type="file" accept="image/*" capture="environment" class="sr-only" @change="onFoto($event)"/>
+      </label>
+    </template>
+
+    <template x-if="fotoPreview">
+      <div class="reporte__preview mt-2">
+        <img :src="fotoPreview" class="dropzone__preview" alt="Vista previa"/>
+        <button class="icon-btn reporte__preview-close" @click="limpiarFoto()" aria-label="Eliminar foto" type="button">
+          <svg class="icon icon-20" aria-hidden="true"><use href="#icon-x"/></svg>
+        </button>
+      </div>
+    </template>
+  </div>
+
+  <button class="btn btn--primary btn--full mt-6 mb-4" @click="enviar()" :disabled="enviando">
+    <span x-text="enviando ? 'Enviando...' : 'Enviar Reporte'"></span>
+    <svg class="btn__icon" aria-hidden="true" x-show="!enviando"><use href="#icon-arrow-right"/></svg>
+  </button>
+</section>

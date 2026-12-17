@@ -1,0 +1,11 @@
+{
+  "nombre": "Luisa García",
+  "nivel": "Guardián del Agua",
+  "avatar": "img_luisa.png",
+  "expediciones": 24,
+  "expediciones_mes": 3,
+  "huella_hidrica_pct": 98,
+  "huella_hidrica_estado": "Excelente",
+  "favoritos_count": 12,
+  "verificado": true
+}

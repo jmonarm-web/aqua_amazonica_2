@@ -1,0 +1,88 @@
+<section class="inicio screen-pad" x-data>
+
+  <!-- Banner de alertas informativas (clima / acceso) -->
+  <template x-for="al in $store.aqua.alertasActivas()" :key="al.id">
+    <div class="alert-banner alert-banner--first" :class="'alert-banner--' + al.nivel" role="status">
+      <span class="alert-banner__icon">
+        <svg class="icon icon-20" aria-hidden="true"><use :href="'#icon-' + (al.icono || 'info')"/></svg>
+      </span>
+      <div class="alert-banner__content">
+        <p class="alert-banner__title" x-text="al.titulo"></p>
+        <p class="alert-banner__msg" x-text="al.mensaje"></p>
+      </div>
+      <button class="alert-banner__close" @click="$store.aqua.descartarAlerta(al.id)" aria-label="Descartar alerta" type="button">
+        <svg class="icon icon-16" aria-hidden="true"><use href="#icon-x"/></svg>
+      </button>
+    </div>
+  </template>
+
+  <!-- Explora la región / cantones -->
+  <div class="inicio__section inicio__section--first">
+    <p class="text-overline">EXPLORA LA REGIÓN</p>
+    <h2 class="text-h2 mt-1">Seleccionar cantón</h2>
+
+    <div class="h-scroll mt-3 inicio__cantones">
+      <template x-for="c in $store.aqua.cantones" :key="c.id">
+        <a class="inicio__canton" :href="'#/canton/' + c.id">
+          <span class="inicio__canton-circle" :style="`background:${c.color_acento}1A;color:${c.color_acento}`">
+            <svg class="icon icon-28" aria-hidden="true">
+              <use :href="'#icon-' + (c.icono === 'kayak' ? 'kayak'
+                : c.icono === 'trees' ? 'tree'
+                : c.icono === 'leaf' ? 'leaf'
+                : c.icono === 'mountain' ? 'mountain'
+                : c.icono === 'compass' ? 'compass'
+                : c.icono === 'bird' ? 'bird'
+                : c.icono === 'river' ? 'waves'
+                : 'pin')"/>
+            </svg>
+          </span>
+          <span class="inicio__canton-label" x-text="c.nombre.replace('Cantón ','')"></span>
+        </a>
+      </template>
+    </div>
+  </div>
+
+  <!-- Atractivos destacados -->
+  <div class="inicio__section">
+    <div class="flex items-end justify-between">
+      <h2 class="text-h2">Atractivos destacados</h2>
+      <a href="#/mapa" class="inicio__link">Ver todos</a>
+    </div>
+
+    <div class="h-scroll mt-3 inicio__destacados">
+      <template x-for="a in $store.aqua.atractivosDestacados()" :key="a.id">
+        <a class="inicio__destacado-card" :href="'#/atractivo/' + a.id">
+          <img :src="a.imagen_url" :alt="a.nombre" loading="lazy" decoding="async"/>
+          <span class="chip chip--rating inicio__destacado-rating">
+            <svg class="chip__icon" aria-hidden="true"><use href="#icon-star"/></svg>
+            <span x-text="a.rating"></span>
+          </span>
+          <div class="inicio__destacado-overlay"></div>
+          <div class="inicio__destacado-info">
+            <p class="text-overline-sm text-on-image" x-text="$store.aqua.getCanton(a.canton_id)?.nombre.replace('Cantón ','').toUpperCase()"></p>
+            <h4 class="text-h4 text-on-image" x-text="a.nombre"></h4>
+            <span class="btn btn--white btn--sm mt-2">
+              Explorar ahora
+              <svg class="btn__icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+            </span>
+          </div>
+        </a>
+      </template>
+    </div>
+  </div>
+
+  <!-- Card "Tu ruta amazónica" -->
+  <div class="inicio__ruta card card--soft mt-6">
+    <h3 class="text-h3">Tu ruta amazónica</h3>
+    <p class="text-body mt-2">Visualiza los mejores puntos de acceso, niveles de agua y senderos certificados para una aventura segura.</p>
+    <a href="#/mapa" class="btn btn--eco-deep mt-4">
+      Ver Mapa Interactivo
+      <svg class="btn__icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+    </a>
+    <img src="assets/images/img_3643f003be80.webp" alt="" class="inicio__ruta-img mt-4" loading="lazy"/>
+    <button class="fab" aria-label="Acción rápida">
+      <svg class="icon icon-24" aria-hidden="true"><use href="#icon-plus"/></svg>
+    </button>
+  </div>
+
+</section>

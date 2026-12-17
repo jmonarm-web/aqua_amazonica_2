@@ -1,0 +1,247 @@
+<section class="atractivo" x-data="{
+  get atractivo() {
+    const id = JSON.parse(this.$root.parentElement.dataset.params || '{}').id;
+    return $store.aqua.getAtractivo(id);
+  },
+  get esFav() { return this.atractivo && $store.aqua.esFavorito(this.atractivo.id); },
+  toggleFav() {
+    if (!this.atractivo) return;
+    $store.aqua.toggleFavorito(this.atractivo.id);
+  },
+  irPlanificador() {
+    if (!this.atractivo) return;
+    AquaRouter.go('/planificador?destino=' + this.atractivo.id);
+  },
+  irReporte() {
+    if (!this.atractivo) return;
+    AquaRouter.go('/reporte?lugar=' + this.atractivo.id);
+  }
+}">
+
+  <template x-if="!atractivo">
+    <p class="screen-pad mt-6">Atractivo no encontrado.</p>
+  </template>
+
+  <template x-if="atractivo">
+    <div>
+      <!-- Header transparente sobre el hero -->
+      <header class="app-header app-header--transparent">
+        <button class="icon-btn icon-btn--on-image" aria-label="Atrás" @click="history.back()">
+          <svg class="icon icon-24" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+        </button>
+        <h1 class="app-header__title">Aqua Amazónica</h1>
+        <button class="icon-btn icon-btn--on-image" aria-label="Compartir">
+          <svg class="icon icon-24" aria-hidden="true"><use href="#icon-share"/></svg>
+        </button>
+      </header>
+
+      <!-- Hero con imagen -->
+      <div class="atractivo__hero">
+        <img :src="atractivo.imagen_url" :alt="atractivo.nombre" class="atractivo__hero-img" loading="eager"/>
+        <div class="atractivo__hero-overlay"></div>
+        <div class="atractivo__hero-info">
+          <h1 class="atractivo__hero-title" x-text="atractivo.nombre"></h1>
+          <p class="atractivo__hero-loc">
+            <svg class="icon icon-16" aria-hidden="true"><use href="#icon-pin"/></svg>
+            <span x-text="atractivo.ubicacion"></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="atractivo__body screen-pad">
+
+        <!-- Banner de alertas informativas (clima / acceso) -->
+        <template x-for="al in $store.aqua.alertasActivas({ cantonId: atractivo.canton_id, atractivoId: atractivo.id })" :key="al.id">
+          <div class="alert-banner mt-4" :class="'alert-banner--' + al.nivel" role="status">
+            <span class="alert-banner__icon">
+              <svg class="icon icon-20" aria-hidden="true"><use :href="'#icon-' + (al.icono || 'info')"/></svg>
+            </span>
+            <div class="alert-banner__content">
+              <p class="alert-banner__title" x-text="al.titulo"></p>
+              <p class="alert-banner__msg" x-text="al.mensaje"></p>
+            </div>
+            <button class="alert-banner__close" @click="$store.aqua.descartarAlerta(al.id)" aria-label="Descartar alerta" type="button">
+              <svg class="icon icon-16" aria-hidden="true"><use href="#icon-x"/></svg>
+            </button>
+          </div>
+        </template>
+
+        <!-- Chips de etiquetas -->
+        <div class="chip-row mt-4">
+          <template x-for="(et, i) in atractivo.etiquetas" :key="i">
+            <span class="chip"
+              :class="
+                et === 'Cascada' ? 'chip--info' :
+                et === 'Río' ? 'chip--info' :
+                et === 'Laguna' ? 'chip--eco' :
+                et === 'Fácil Acceso' ? 'chip--eco' :
+                et === 'Agua Cristalina' ? 'chip--lime' :
+                et === 'Eco-Certificado' ? 'chip--eco-alt' :
+                et === 'Destino Top' ? 'chip--top' :
+                et === 'Aguas Termales' ? 'chip--info' :
+                'chip--neutral'">
+              <svg class="chip__icon" aria-hidden="true">
+                <use :href="'#icon-' + (
+                  et === 'Cascada' || et === 'Agua Cristalina' ? 'droplet' :
+                  et === 'Río' ? 'waves' :
+                  et === 'Eco-Certificado' || et === 'Fácil Acceso' ? 'leaf' :
+                  et === 'Destino Top' ? 'star' :
+                  et === 'Laguna' ? 'waves' :
+                  et === 'Kayak' ? 'kayak' :
+                  et === 'Aventura' ? 'compass' :
+                  'check')"/>
+              </svg>
+              <span x-text="et"></span>
+            </span>
+          </template>
+        </div>
+
+        <!-- Meta: nivel de dificultad / distancia / tiempo -->
+        <div class="atractivo__meta mt-4">
+          <span class="dificultad" :class="'dificultad--' + (atractivo.dificultad || 'baja')">
+            <span class="dificultad__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="dificultad__text">Dificultad
+              <strong x-text="atractivo.dificultad ? (atractivo.dificultad.charAt(0).toUpperCase() + atractivo.dificultad.slice(1)) : '—'"></strong>
+            </span>
+          </span>
+          <span class="atractivo__meta-item" x-show="atractivo.distancia_km">
+            <svg class="icon icon-16" aria-hidden="true"><use href="#icon-pin"/></svg>
+            <span x-text="atractivo.distancia_km + ' km'"></span>
+          </span>
+          <span class="atractivo__meta-item" x-show="atractivo.tiempo_min">
+            <svg class="icon icon-16" aria-hidden="true"><use href="#icon-clock"/></svg>
+            <span x-text="atractivo.tiempo_min + ' min'"></span>
+          </span>
+        </div>
+
+        <!-- Descripción -->
+        <div class="mt-6">
+          <p class="text-overline-sm">DESCRIPCIÓN</p>
+          <p class="text-body mt-2" x-text="atractivo.descripcion_larga"></p>
+        </div>
+
+        <!-- Actividades disponibles -->
+        <div class="card card--soft mt-5">
+          <p class="text-overline-sm">ACTIVIDADES DISPONIBLES</p>
+          <div class="grid grid-cols-3 gap-3 mt-3">
+            <template x-for="(act, i) in atractivo.actividades" :key="i">
+              <div class="actividad-item">
+                <span class="actividad-item__icon">
+                  <svg class="icon icon-24" aria-hidden="true">
+                    <use :href="'#icon-' + (
+                      act === 'Senderismo' ? 'hiking' :
+                      act === 'Natación' ? 'swim' :
+                      act === 'Fotografía' ? 'camera' :
+                      act === 'Kayak' ? 'kayak' :
+                      act === 'Aventura' ? 'compass' :
+                      act === 'Pesca' ? 'fish' :
+                      act === 'Aves' ? 'bird' :
+                      'leaf')"/>
+                  </svg>
+                </span>
+                <span class="actividad-item__label" x-text="act"></span>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <!-- Panel Calidad del agua (parámetros físico-químicos) -->
+        <div class="card card--soft mt-3 water-panel">
+          <div class="water-panel__head">
+            <span class="info-card__icon" style="background:#C4E7FF;color:#0369A1">
+              <svg class="icon icon-24" aria-hidden="true"><use href="#icon-droplet"/></svg>
+            </span>
+            <div class="flex-1">
+              <p class="info-card__title">Calidad del agua</p>
+              <p class="info-card__value">
+                <span x-text="atractivo.calidad_agua"></span>
+                <span class="text-muted text-body-sm" x-text="atractivo.apta_bano ? '· Apta para baño' : '· No apta para baño'"></span>
+              </p>
+            </div>
+          </div>
+
+          <template x-if="atractivo.parametros_agua">
+            <div>
+              <p class="text-overline-sm water-panel__subtitle">PARÁMETROS FÍSICO-QUÍMICOS DE REFERENCIA</p>
+              <div class="water-grid">
+                <div class="water-param water-param--ph">
+                  <span class="water-param__label">pH</span>
+                  <span class="water-param__value" x-text="atractivo.parametros_agua.ph"></span>
+                  <span class="water-param__ref">Neutro 6.5 – 8.5</span>
+                </div>
+                <div class="water-param water-param--temp">
+                  <span class="water-param__label">Temperatura</span>
+                  <span class="water-param__value"><span x-text="atractivo.parametros_agua.temperatura_c"></span> °C</span>
+                  <span class="water-param__ref">Según altitud</span>
+                </div>
+                <div class="water-param water-param--ox">
+                  <span class="water-param__label">Oxígeno disuelto</span>
+                  <span class="water-param__value"><span x-text="atractivo.parametros_agua.oxigeno_disuelto_mg_l"></span> mg/L</span>
+                  <span class="water-param__ref">Saludable &gt; 6</span>
+                </div>
+                <div class="water-param water-param--turb">
+                  <span class="water-param__label">Turbidez</span>
+                  <span class="water-param__value"><span x-text="atractivo.parametros_agua.turbidez_ntu"></span> NTU</span>
+                  <span class="water-param__ref">Agua clara &lt; 10</span>
+                </div>
+              </div>
+              <p class="water-panel__note">Valores referenciales de monitoreo ambiental. Pueden variar según la época del año.</p>
+            </div>
+          </template>
+        </div>
+
+        <!-- Card Conservación -->
+        <div class="card card--soft mt-3">
+          <div class="flex items-center gap-3">
+            <span class="info-card__icon" style="background:#DCFCE7;color:#16A34A">
+              <svg class="icon icon-24" aria-hidden="true"><use href="#icon-leaf"/></svg>
+            </span>
+            <div class="flex-1">
+              <p class="info-card__title">Conservación</p>
+              <p class="text-body-sm text-muted" x-text="atractivo.estado_conservacion"></p>
+            </div>
+            <span class="text-h4" style="color:var(--color-eco-bright)" x-text="atractivo.conservacion_pct + '%'"></span>
+          </div>
+          <div class="progress progress--eco mt-3">
+            <div class="progress__bar" :style="`width: ${atractivo.conservacion_pct}%`"></div>
+          </div>
+        </div>
+
+        <!-- Card Reportar Novedad -->
+        <button class="card card--alt mt-3 atractivo__reporte" @click="irReporte()" type="button">
+          <span class="info-card__icon" style="background:#FEF3C7;color:#F59E0B">
+            <svg class="icon icon-24" aria-hidden="true"><use href="#icon-alert-triangle"/></svg>
+          </span>
+          <div class="flex-1 text-left">
+            <p class="info-card__title">Reportar Novedad</p>
+            <p class="text-body-sm text-muted">Informa sobre cambios en el acceso o en el estado del lugar.</p>
+          </div>
+          <svg class="icon icon-20 text-muted" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+        </button>
+
+        <!-- Banner VER MAPA -->
+        <a href="#/mapa" class="atractivo__mapa mt-5">
+          <img src="assets/images/img_b04d90a090c2.webp" alt="" loading="lazy"/>
+          <span class="atractivo__mapa-btn">
+            <svg class="icon icon-20" aria-hidden="true"><use href="#icon-compass"/></svg>
+            VER MAPA
+          </span>
+        </a>
+      </div>
+
+      <!-- Footer sticky con acciones -->
+      <div class="atractivo__footer">
+        <button class="btn btn--secondary flex-1" @click="toggleFav()" :class="esFav && 'is-active'">
+          <svg class="btn__icon" aria-hidden="true">
+            <use :href="esFav ? '#icon-heart' : '#icon-bookmark'"/>
+          </svg>
+          <span x-text="esFav ? 'Guardado' : 'Guardar'"></span>
+        </button>
+        <button class="btn btn--primary flex-1" @click="irPlanificador()">
+          <svg class="btn__icon" aria-hidden="true"><use href="#icon-car"/></svg>
+          Planificar ruta
+        </button>
+      </div>
+    </div>
+  </template>
+</section>

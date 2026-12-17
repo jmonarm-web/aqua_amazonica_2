@@ -1,0 +1,97 @@
+<section class="perfil screen-pad" x-data="{
+  cerrarSesion() {
+    if (confirm('¿Cerrar sesión? Volverás a la pantalla de bienvenida.')) {
+      localStorage.removeItem('aqua_onboarded');
+      AquaRouter.go('/');
+    }
+  }
+}">
+
+  <!-- Avatar -->
+  <div class="perfil__avatar-wrap mt-6">
+    <div class="perfil__avatar">
+      <template x-if="$store.aqua.usuario?.avatar_url">
+        <img :src="$store.aqua.usuario.avatar_url" :alt="$store.aqua.usuario.nombre"/>
+      </template>
+      <template x-if="!$store.aqua.usuario?.avatar_url">
+        <span class="perfil__avatar-fallback">LG</span>
+      </template>
+    </div>
+    <span class="perfil__verified" x-show="$store.aqua.usuario?.verificado">
+      <svg class="icon icon-20" aria-hidden="true"><use href="#icon-check"/></svg>
+    </span>
+  </div>
+
+  <h1 class="text-h1 center mt-4" x-text="$store.aqua.usuario?.nombre"></h1>
+  <div class="center mt-2">
+    <span class="chip chip--eco-alt">
+      <svg class="chip__icon" aria-hidden="true"><use href="#icon-droplet"/></svg>
+      Nivel: <span class="ml-1" x-text="' ' + $store.aqua.usuario?.nivel"></span>
+    </span>
+  </div>
+
+  <!-- Stats grid -->
+  <div class="grid grid-cols-2 gap-3 mt-6">
+    <div class="card card--alt perfil__stat">
+      <p class="text-overline-sm">EXPEDICIONES</p>
+      <p class="text-display" x-text="$store.aqua.usuario?.expediciones"></p>
+      <p class="text-body-sm text-muted">+<span x-text="$store.aqua.usuario?.expediciones_mes"></span> este mes</p>
+    </div>
+    <div class="card card--alt perfil__stat">
+      <p class="text-overline-sm">HUELLA HÍDRICA</p>
+      <p class="text-display" x-text="$store.aqua.usuario?.huella_hidrica_pct + '%'"></p>
+      <p class="text-body-sm" style="color:var(--color-eco-bright);font-weight:600" x-text="$store.aqua.usuario?.huella_hidrica_estado"></p>
+    </div>
+  </div>
+
+  <!-- Lista de opciones -->
+  <div class="perfil__opciones mt-6">
+    <a class="perfil__opcion" href="#/perfil">
+      <span class="perfil__opcion-icon" style="background:#C4E7FF;color:#0369A1">
+        <svg class="icon icon-20" aria-hidden="true"><use href="#icon-user"/></svg>
+      </span>
+      <span class="perfil__opcion-label">Mi Perfil</span>
+      <svg class="icon icon-20 text-muted" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+    </a>
+
+    <a class="perfil__opcion" href="#/favoritos">
+      <span class="perfil__opcion-icon" style="background:#FEE2E2;color:#BA1A1A">
+        <svg class="icon icon-20" aria-hidden="true"><use href="#icon-heart"/></svg>
+      </span>
+      <span class="perfil__opcion-label">Mis Favoritos</span>
+      <span class="chip chip--neutral" x-text="$store.aqua.favoritosIds.length"></span>
+      <svg class="icon icon-20 text-muted" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+    </a>
+
+    <a class="perfil__opcion" href="#/perfil" @click.prevent="$store.aqua.toast({message:'Historial próximamente',type:'info'})">
+      <span class="perfil__opcion-icon" style="background:#DCFCE7;color:#16A34A">
+        <svg class="icon icon-20" aria-hidden="true"><use href="#icon-history"/></svg>
+      </span>
+      <span class="perfil__opcion-label">Historial de rutas</span>
+      <svg class="icon icon-20 text-muted" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+    </a>
+
+    <a class="perfil__opcion" href="#/perfil" @click.prevent="$store.aqua.toast({message:'Configuración próximamente',type:'info'})">
+      <span class="perfil__opcion-icon" style="background:#F2F4F3;color:#003A51">
+        <svg class="icon icon-20" aria-hidden="true"><use href="#icon-settings"/></svg>
+      </span>
+      <span class="perfil__opcion-label">Configuración</span>
+      <svg class="icon icon-20 text-muted" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+    </a>
+
+    <a class="perfil__opcion" href="assets/docs/manual-aqua-amazonica.pdf"
+       target="_blank" rel="noopener" download="Manual-de-Uso-Aqua-Amazonica.pdf"
+       @click="$store.aqua.toast({message:'Abriendo el manual de uso…',type:'info'})">
+      <span class="perfil__opcion-icon" style="background:#DCFCE7;color:#16A34A">
+        <svg class="icon icon-20" aria-hidden="true"><use href="#icon-download"/></svg>
+      </span>
+      <span class="perfil__opcion-label">Manual de uso (PDF)</span>
+      <svg class="icon icon-20 text-muted" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+    </a>
+  </div>
+
+  <button class="btn btn--danger btn--full mt-6 mb-6" @click="cerrarSesion()">
+    <svg class="btn__icon" aria-hidden="true"><use href="#icon-log-out"/></svg>
+    Cerrar sesión
+  </button>
+</section>

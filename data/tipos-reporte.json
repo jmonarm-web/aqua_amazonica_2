@@ -1,0 +1,23 @@
+[
+  {
+    "id": "normal",
+    "label": "Normal",
+    "color": "#16A34A",
+    "color_bg": "#DCFCE7",
+    "icono": "check"
+  },
+  {
+    "id": "leve",
+    "label": "Novedad Leve",
+    "color": "#F59E0B",
+    "color_bg": "#FEF3C7",
+    "icono": "warning"
+  },
+  {
+    "id": "grave",
+    "label": "Novedad Grave",
+    "color": "#BA1A1A",
+    "color_bg": "#FEE2E2",
+    "icono": "alert"
+  }
+]

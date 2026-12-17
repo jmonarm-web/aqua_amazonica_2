@@ -1,0 +1,100 @@
+<section class="mapa" x-data="{
+  init() {
+    const queryStr = location.hash.includes('?') ? location.hash.split('?')[1] : '';
+    let focusId = null;
+    if (queryStr) {
+      const q = new URLSearchParams(queryStr);
+      focusId = q.get('focus');
+    }
+    requestAnimationFrame(() => {
+      AquaMap.initMapa('mapa-container', $store.aqua.atractivos, { focusId });
+      AquaRouter.registerCleanup(() => AquaMap.destruirMapa());
+    });
+  },
+  setFiltro(id) {
+    $store.aqua.setMapaFiltro(id);
+    AquaMap.setFiltro(id);
+  },
+  cerrarSheet() {
+    $store.aqua.closeSheet();
+    AquaMap.clearActive();
+  },
+  tipoLabel(t) {
+    if (!t) return '';
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  },
+  tipoIcono(t) {
+    return t === 'cascada' ? 'droplet' : t === 'rio' ? 'waves' : 'leaf';
+  }
+}" x-init="init()">
+
+  <!-- Chips de filtro -->
+  <div class="mapa__filtros">
+    <template x-for="c in $store.aqua.categorias" :key="c.id">
+      <button class="mapa__chip"
+              :class="$store.aqua.mapaFiltro === c.id ? 'mapa__chip--active' : ''"
+              @click="setFiltro(c.id)"
+              type="button">
+        <span class="mapa__chip-icon" :style="$store.aqua.mapaFiltro === c.id ? '' : `color:${c.color}`">
+          <svg class="icon icon-16" aria-hidden="true">
+            <use :href="'#icon-' + (c.icono === 'layers' ? 'layers' : c.icono === 'waterfall' ? 'droplet' : c.icono === 'river' ? 'waves' : 'leaf')"/>
+          </svg>
+        </span>
+        <span x-text="c.nombre"></span>
+      </button>
+    </template>
+  </div>
+
+  <!-- Mapa -->
+  <div id="mapa-container" class="mapa__container" aria-label="Mapa interactivo"></div>
+
+  <!-- Bottom Sheet rediseñado: icono grande + info + acciones -->
+  <template x-if="$store.aqua.sheetAtractivo">
+    <div class="mapa-sheet">
+      <div class="mapa-sheet__handle"></div>
+
+      <div class="mapa-sheet__body">
+        <!-- Icono cuadrado grande (color según tipo activo = verde) -->
+        <div class="mapa-sheet__thumb">
+          <svg class="icon icon-32" aria-hidden="true">
+            <use :href="'#icon-' + tipoIcono($store.aqua.sheetAtractivo.tipo)"/>
+          </svg>
+        </div>
+
+        <!-- Columna info -->
+        <div class="mapa-sheet__info">
+          <div class="mapa-sheet__row">
+            <span class="chip chip--eco" x-text="tipoLabel($store.aqua.sheetAtractivo.tipo)"></span>
+            <span class="mapa-sheet__rating">
+              <svg class="icon icon-16" aria-hidden="true" style="color:var(--color-amber)"><use href="#icon-star"/></svg>
+              <span x-text="$store.aqua.sheetAtractivo.rating"></span>
+            </span>
+          </div>
+          <h3 class="mapa-sheet__title" x-text="$store.aqua.sheetAtractivo.nombre"></h3>
+          <p class="mapa-sheet__desc" x-text="$store.aqua.sheetAtractivo.descripcion_corta"></p>
+          <div class="mapa-sheet__meta">
+            <span>
+              <svg class="icon icon-16" aria-hidden="true"><use href="#icon-pin"/></svg>
+              <span x-text="$store.aqua.sheetAtractivo.distancia_km + ' km'"></span>
+            </span>
+            <span>
+              <svg class="icon icon-16" aria-hidden="true"><use href="#icon-compass"/></svg>
+              <span x-text="$store.aqua.sheetAtractivo.tiempo_min + ' min'"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="mapa-sheet__actions">
+        <button class="mapa-sheet__close" @click="cerrarSheet()" aria-label="Cerrar" type="button">
+          <svg class="icon icon-20" aria-hidden="true"><use href="#icon-x"/></svg>
+        </button>
+        <a class="btn btn--eco mapa-sheet__cta" :href="'#/atractivo/' + $store.aqua.sheetAtractivo.id">
+          Explorar destino
+          <svg class="btn__icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+        </a>
+      </div>
+    </div>
+  </template>
+</section>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Aqua Amazónica — Turismo hídrico sostenible</title>
+  <meta name="description" content="Descubre cascadas, ríos y lagunas certificadas en 7 cantones de la Amazonía ecuatoriana. Planifica rutas con conciencia ecológica." />
+  <meta name="theme-color" content="#003A51" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aqua Amazónica" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icons/pwa/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/icons/pwa/icon-512.png" />
+
+  <!-- Google Fonts: Manrope + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/screens.css" />
+
+  <!-- Leaflet (mapa) — solo CSS aquí, JS bajo demanda en map.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- CSS crítico inline para el splash inicial -->
+  <style>
+    body.booting #app { visibility: hidden; }
+    #aqua-splash {
+      position: fixed;
+      inset: 0;
+      background: var(--color-primary, #003A51);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 300ms ease;
+    }
+    body:not(.booting) #aqua-splash { opacity: 0; pointer-events: none; }
+    #aqua-splash img { width: 140px; height: 140px; }
+  </style>
+
+</head>
+<body class="booting">
+
+  <!-- Splash mientras carga -->
+  <div id="aqua-splash" aria-hidden="true">
+    <img src="assets/images/img_ac6600c46518.webp" alt="Aqua Amazónica" />
+  </div>
+
+  <!-- App shell -->
+  <div id="app" x-data>
+
+    <!-- Header global (se muestra/oculta según la ruta actual) -->
+    <header class="app-header" x-show="$store.aqua.currentRoute?.showHeader" x-cloak>
+      <button class="icon-btn" aria-label="Menú" @click="$store.aqua.openMenu()">
+        <svg class="icon icon-24" aria-hidden="true"><use href="#icon-menu"/></svg>
+      </button>
+      <h1 class="app-header__title">Aqua Amazónica</h1>
+      <button class="icon-btn" aria-label="Buscar" @click="$store.aqua.openSearch()">
+        <svg class="icon icon-24" aria-hidden="true"><use href="#icon-search"/></svg>
+      </button>
+    </header>
+
+    <!-- Vista activa -->
+    <main id="view-container" aria-live="polite"></main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegación principal" x-show="$store.aqua.currentRoute?.showNav" x-cloak>
+      <a class="bottom-nav__item" data-nav="inicio" href="#/inicio">
+        <span class="bottom-nav__icon-wrapper">
+          <svg class="icon icon-20" aria-hidden="true"><use href="#icon-home"/></svg>
+        </span>
+        <span class="bottom-nav__label">Inicio</span>
+      </a>
+      <a class="bottom-nav__item" data-nav="mapa" href="#/mapa">
+        <span class="bottom-nav__icon-wrapper">
+          <svg class="icon icon-20" aria-hidden="true"><use href="#icon-compass"/></svg>
+        </span>
+        <span class="bottom-nav__label">Mapa</span>
+      </a>
+      <a class="bottom-nav__item" data-nav="favoritos" href="#/favoritos">
+        <span class="bottom-nav__icon-wrapper">
+          <svg class="icon icon-20" aria-hidden="true"><use href="#icon-heart"/></svg>
+        </span>
+        <span class="bottom-nav__label">Favoritos</span>
+      </a>
+      <a class="bottom-nav__item" data-nav="perfil" href="#/perfil">
+        <span class="bottom-nav__icon-wrapper">
+          <svg class="icon icon-20" aria-hidden="true"><use href="#icon-user"/></svg>
+        </span>
+        <span class="bottom-nav__label">Perfil</span>
+      </a>
+    </nav>
+
+    <!-- Toasts -->
+    <div id="toast-container" aria-live="polite" aria-atomic="true">
+      <template x-for="t in $store.aqua.toasts" :key="t.id">
+        <div class="toast" :class="['toast--' + t.type, t.leaving && 'leaving']" x-text="t.message"></div>
+      </template>
+    </div>
+
+    <!-- Search overlay -->
+    <div class="search-overlay" :class="$store.aqua.searchOpen && 'is-open'" x-cloak>
+      <header class="search-overlay__header">
+        <button class="icon-btn" @click="$store.aqua.closeSearch()" aria-label="Cerrar búsqueda">
+          <svg class="icon icon-24" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+        </button>
+        <div class="search-overlay__input-wrap">
+          <svg class="icon icon-20 search-overlay__icon" aria-hidden="true"><use href="#icon-search"/></svg>
+          <input id="search-input"
+                 type="search"
+                 class="search-overlay__input"
+                 x-model="$store.aqua.searchQuery"
+                 placeholder="Buscar cantones, cascadas, ríos..."
+                 autocomplete="off"
+                 @keydown.escape="$store.aqua.closeSearch()"/>
+          <button class="search-overlay__clear"
+                  x-show="$store.aqua.searchQuery.length > 0"
+                  @click="$store.aqua.searchQuery = ''"
+                  aria-label="Limpiar">
+            <svg class="icon icon-16" aria-hidden="true"><use href="#icon-x"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="search-overlay__body">
+        <!-- Sugerencias cuando no hay query -->
+        <template x-if="$store.aqua.searchQuery.trim().length === 0">
+          <div>
+            <p class="search-overlay__hint">Busca por nombre, tipo (cascada, río, laguna), provincia o actividad.</p>
+
+            <p class="search-overlay__section">SUGERENCIAS</p>
+            <div class="chip-row screen-pad">
+              <template x-for="t in ['Cascada','Kayak','Laguna','Cuyabeno','Quijos','Eco-Certificado']" :key="t">
+                <button class="chip chip--neutral" @click="$store.aqua.searchQuery = t" type="button" x-text="t"></button>
+              </template>
+            </div>
+
+            <p class="search-overlay__section">DESTACADOS</p>
+            <div class="search-overlay__list">
+              <template x-for="a in $store.aqua.atractivosDestacados()" :key="a.id">
+                <a class="search-result"
+                   :href="'#/atractivo/' + a.id"
+                   @click="$store.aqua.closeSearch()">
+                  <img :src="a.imagen_url" :alt="a.nombre" loading="lazy"/>
+                  <div class="search-result__info">
+                    <p class="search-result__name" x-text="a.nombre"></p>
+                    <p class="search-result__meta" x-text="a.ubicacion + ' · ' + a.tipo.charAt(0).toUpperCase() + a.tipo.slice(1)"></p>
+                  </div>
+                  <svg class="icon icon-16 search-result__chev" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+                </a>
+              </template>
+            </div>
+          </div>
+        </template>
+
+        <!-- Resultados de búsqueda -->
+        <template x-if="$store.aqua.searchQuery.trim().length > 0">
+          <div>
+            <template x-if="$store.aqua.buscarResultados().total === 0">
+              <div class="search-overlay__empty">
+                <svg class="icon icon-48" style="color:var(--color-text-muted-2)" aria-hidden="true"><use href="#icon-search"/></svg>
+                <p class="text-h3 mt-4">Sin resultados</p>
+                <p class="text-body text-muted mt-2">No encontramos nada para "<span x-text="$store.aqua.searchQuery"></span>".</p>
+              </div>
+            </template>
+
+            <template x-if="$store.aqua.buscarResultados().cantones.length > 0">
+              <div>
+                <p class="search-overlay__section">CANTONES (<span x-text="$store.aqua.buscarResultados().cantones.length"></span>)</p>
+                <div class="search-overlay__list">
+                  <template x-for="c in $store.aqua.buscarResultados().cantones" :key="c.id">
+                    <a class="search-result"
+                       :href="'#/canton/' + c.id"
+                       @click="$store.aqua.closeSearch()">
+                      <img :src="c.imagen_hero_url" :alt="c.nombre" loading="lazy"/>
+                      <div class="search-result__info">
+                        <p class="search-result__name" x-text="c.nombre"></p>
+                        <p class="search-result__meta">
+                          <span x-text="c.lema"></span>
+                          <span> · </span>
+                          <span x-text="c.provincia"></span>
+                        </p>
+                      </div>
+                      <svg class="icon icon-16 search-result__chev" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+                    </a>
+                  </template>
+                </div>
+              </div>
+            </template>
+
+            <template x-if="$store.aqua.buscarResultados().atractivos.length > 0">
+              <div>
+                <p class="search-overlay__section">ATRACTIVOS (<span x-text="$store.aqua.buscarResultados().atractivos.length"></span>)</p>
+                <div class="search-overlay__list">
+                  <template x-for="a in $store.aqua.buscarResultados().atractivos" :key="a.id">
+                    <a class="search-result"
+                       :href="'#/atractivo/' + a.id"
+                       @click="$store.aqua.closeSearch()">
+                      <img :src="a.imagen_url" :alt="a.nombre" loading="lazy"/>
+                      <div class="search-result__info">
+                        <p class="search-result__name" x-text="a.nombre"></p>
+                        <p class="search-result__meta">
+                          <span x-text="a.tipo.charAt(0).toUpperCase() + a.tipo.slice(1)"></span>
+                          <span> · </span>
+                          <span x-text="a.ubicacion"></span>
+                        </p>
+                      </div>
+                      <svg class="icon icon-16 search-result__chev" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
+                    </a>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Side menu drawer -->
+    <div class="side-menu" :class="$store.aqua.menuOpen && 'is-open'" x-cloak>
+      <div class="side-menu__overlay" @click="$store.aqua.closeMenu()"></div>
+
+      <aside class="side-menu__panel" role="dialog" aria-label="Menú principal">
+        <!-- Cabecera con avatar y datos del usuario -->
+        <div class="side-menu__header">
+          <div class="side-menu__avatar">
+            <img :src="$store.aqua.usuario?.avatar_url || 'assets/images/img_ac6600c46518.webp'"
+                 :alt="$store.aqua.usuario?.nombre || 'Aqua Amazónica'"/>
+          </div>
+          <div class="side-menu__user">
+            <p class="side-menu__name" x-text="$store.aqua.usuario?.nombre || 'Aqua Amazónica'"></p>
+            <p class="side-menu__level" x-text="$store.aqua.usuario?.nivel || 'Turismo hídrico'"></p>
+          </div>
+          <button class="icon-btn side-menu__close" @click="$store.aqua.closeMenu()" aria-label="Cerrar menú">
+            <svg class="icon icon-20" aria-hidden="true"><use href="#icon-x"/></svg>
+          </button>
+        </div>
+
+        <!-- Navegación principal -->
+        <p class="side-menu__section">NAVEGAR</p>
+        <nav class="side-menu__nav">
+          <a href="#/inicio" @click="$store.aqua.closeMenu()">
+            <span class="side-menu__icon" style="background:#C4E7FF;color:#0369A1">
+              <svg class="icon icon-20"><use href="#icon-home"/></svg>
+            </span>
+            <span class="side-menu__label">Inicio</span>
+            <svg class="icon icon-16 side-menu__chev"><use href="#icon-chevron-right"/></svg>
+          </a>
+          <a href="#/mapa" @click="$store.aqua.closeMenu()">
+            <span class="side-menu__icon" style="background:#DCFCE7;color:#16A34A">
+              <svg class="icon icon-20"><use href="#icon-compass"/></svg>
+            </span>
+            <span class="side-menu__label">Mapa de atractivos</span>
+            <svg class="icon icon-16 side-menu__chev"><use href="#icon-chevron-right"/></svg>
+          </a>
+          <a href="#/favoritos" @click="$store.aqua.closeMenu()">
+            <span class="side-menu__icon" style="background:#FEE2E2;color:#BA1A1A">
+              <svg class="icon icon-20"><use href="#icon-heart"/></svg>
+            </span>
+            <span class="side-menu__label">Mis Favoritos</span>
+            <span class="chip chip--neutral chip--sm" x-text="$store.aqua.favoritosIds.length"></span>
+            <svg class="icon icon-16 side-menu__chev"><use href="#icon-chevron-right"/></svg>
+          </a>
+          <a href="#/perfil" @click="$store.aqua.closeMenu()">
+            <span class="side-menu__icon" style="background:#F2F4F3;color:#003A51">
+              <svg class="icon icon-20"><use href="#icon-user"/></svg>
+            </span>
+            <span class="side-menu__label">Mi Perfil</span>
+            <svg class="icon icon-16 side-menu__chev"><use href="#icon-chevron-right"/></svg>
+          </a>
+        </nav>
+
+        <!-- Acciones rápidas -->
+        <p class="side-menu__section">ACCIONES</p>
+        <nav class="side-menu__nav">
+          <a href="#/planificador" @click="$store.aqua.closeMenu()">
+            <span class="side-menu__icon" style="background:#C4E7FF;color:#0369A1">
+              <svg class="icon icon-20"><use href="#icon-car"/></svg>
+            </span>
+            <span class="side-menu__label">Planificar ruta</span>
+            <svg class="icon icon-16 side-menu__chev"><use href="#icon-chevron-right"/></svg>
+          </a>
+          <a href="#/reporte" @click="$store.aqua.closeMenu()">
+            <span class="side-menu__icon" style="background:#FEF3C7;color:#F59E0B">
+              <svg class="icon icon-20"><use href="#icon-alert-triangle"/></svg>
+            </span>
+            <span class="side-menu__label">Reportar novedad</span>
+            <svg class="icon icon-16 side-menu__chev"><use href="#icon-chevron-right"/></svg>
+          </a>
+          <a href="assets/docs/manual-aqua-amazonica.pdf" target="_blank" rel="noopener"
+             download="Manual-de-Uso-Aqua-Amazonica.pdf" @click="$store.aqua.closeMenu()">
+            <span class="side-menu__icon" style="background:#DCFCE7;color:#16A34A">
+              <svg class="icon icon-20"><use href="#icon-download"/></svg>
+            </span>
+            <span class="side-menu__label">Manual de uso (PDF)</span>
+            <svg class="icon icon-16 side-menu__chev"><use href="#icon-chevron-right"/></svg>
+          </a>
+        </nav>
+
+        <!-- Cantones rápidos -->
+        <p class="side-menu__section">CANTONES DE LA RUTA</p>
+        <nav class="side-menu__nav side-menu__nav--compact">
+          <template x-for="c in $store.aqua.cantones" :key="c.id">
+            <a :href="'#/canton/' + c.id" @click="$store.aqua.closeMenu()">
+              <span class="side-menu__dot" :style="`background:${c.color_acento}`"></span>
+              <span class="side-menu__label" x-text="c.nombre.replace('Cantón ', '')"></span>
+              <span class="side-menu__sublabel" x-text="c.provincia"></span>
+            </a>
+          </template>
+        </nav>
+
+        <!-- Footer del menú -->
+        <div class="side-menu__footer">
+          <button class="side-menu__footer-btn" @click="$store.aqua.toast({message:'Aqua Amazónica v1.0 — GEOMASTERSOLUTIONS S.A.S.', type:'info', duration:4000})">
+            <svg class="icon icon-16"><use href="#icon-info"/></svg>
+            Acerca de
+          </button>
+          <button class="side-menu__footer-btn" @click="$store.aqua.toast({message:'Términos de uso próximamente', type:'info'})">
+            <svg class="icon icon-16"><use href="#icon-bookmark"/></svg>
+            Términos
+          </button>
+          <button class="side-menu__footer-btn side-menu__footer-btn--danger" @click="$store.aqua.cerrarSesion()">
+            <svg class="icon icon-16"><use href="#icon-log-out"/></svg>
+            Salir
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Vendor: Dexie 4 (IndexedDB) — debe estar antes de db.js -->
+  <script src="https://unpkg.com/dexie@4.0.10/dist/dexie.min.js"></script>
+
+  <!-- Vendor: Leaflet 1.9 (mapa) — debe estar antes de map.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Scripts de la app: globals clásicos, en orden de dependencia. Cargan ANTES de Alpine. -->
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/db.js"></script>
+  <script src="assets/js/data-loader.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/sw-register.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/app.js"></script>
+
+  <!-- Alpine 3 al final: cuando arranque, app.js ya registró los listeners -->
+  <script defer src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+  <!-- Estilo para x-cloak (Alpine) -->
+  <style>[x-cloak] { display: none !important; }</style>
+</body>
+</html>

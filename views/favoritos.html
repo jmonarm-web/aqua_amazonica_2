@@ -1,0 +1,73 @@
+<section class="favoritos screen-pad" x-data="{
+  get items() { return $store.aqua.atractivosFavoritos(); }
+}">
+
+  <p class="text-overline mt-3">MI DIARIO DE VIAJE</p>
+  <h1 class="text-h1 mt-1">Mis Favoritos</h1>
+
+  <!-- Estado vacío -->
+  <template x-if="items.length === 0">
+    <div class="favoritos__empty mt-8">
+      <svg class="icon icon-48" style="color:var(--color-text-muted-2)" aria-hidden="true">
+        <use href="#icon-heart"/>
+      </svg>
+      <h3 class="text-h3 mt-4">Aún no tienes favoritos</h3>
+      <p class="text-body text-muted mt-2">Guarda lugares para verlos aquí.</p>
+      <a href="#/inicio" class="btn btn--primary mt-5">
+        Explorar atractivos
+        <svg class="btn__icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+      </a>
+    </div>
+  </template>
+
+  <!-- Lista de favoritos -->
+  <template x-if="items.length > 0">
+    <div class="favoritos__lista mt-5">
+      <template x-for="a in items" :key="a.id">
+        <article class="favorito-card">
+          <a :href="'#/atractivo/' + a.id" class="favorito-card__media">
+            <img :src="a.imagen_url" :alt="a.nombre" loading="lazy" decoding="async"/>
+          </a>
+          <button class="heart-btn is-active favorito-card__heart"
+                  @click="$store.aqua.toggleFavorito(a.id)"
+                  aria-label="Quitar de favoritos">
+            <svg class="icon icon-20" aria-hidden="true"><use href="#icon-heart"/></svg>
+          </button>
+
+          <div class="favorito-card__body">
+            <p class="text-overline-sm" style="color:var(--color-eco-deep)">
+              <svg class="icon icon-16" aria-hidden="true"><use href="#icon-pin"/></svg>
+              <span x-text="a.ubicacion.toUpperCase()"></span>
+            </p>
+            <h3 class="text-h3 mt-1" x-text="a.nombre"></h3>
+
+            <div class="flex items-center justify-between mt-3">
+              <template x-if="a.destino_top">
+                <span class="chip chip--top">
+                  <svg class="chip__icon" aria-hidden="true"><use href="#icon-star"/></svg>
+                  Destino Top
+                </span>
+              </template>
+              <template x-if="!a.destino_top && a.etiquetas.includes('Eco-Certificado')">
+                <span class="chip chip--eco-alt">
+                  <svg class="chip__icon" aria-hidden="true"><use href="#icon-leaf"/></svg>
+                  Eco-Certificado
+                </span>
+              </template>
+              <template x-if="!a.destino_top && !a.etiquetas.includes('Eco-Certificado')">
+                <span class="chip chip--info">
+                  <svg class="chip__icon" aria-hidden="true"><use href="#icon-droplet"/></svg>
+                  <span x-text="a.tipo.charAt(0).toUpperCase() + a.tipo.slice(1)"></span>
+                </span>
+              </template>
+              <a :href="'#/atractivo/' + a.id" class="favorito-card__link">
+                Detalles
+                <svg class="icon icon-16" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </template>
+    </div>
+  </template>
+</section>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "senderismo",
+    "nombre": "Senderismo",
+    "icono": "hiking"
+  },
+  {
+    "id": "natacion",
+    "nombre": "Natación",
+    "icono": "swim"
+  },
+  {
+    "id": "fotografia",
+    "nombre": "Fotografía",
+    "icono": "camera"
+  },
+  {
+    "id": "kayak",
+    "nombre": "Kayak",
+    "icono": "kayak"
+  },
+  {
+    "id": "aventura",
+    "nombre": "Aventura",
+    "icono": "compass"
+  },
+  {
+    "id": "pesca",
+    "nombre": "Pesca",
+    "icono": "fish"
+  },
+  {
+    "id": "aves",
+    "nombre": "Aves",
+    "icono": "bird"
+  },
+  {
+    "id": "recreacion",
+    "nombre": "Recreación",
+    "icono": "park"
+  }
+]

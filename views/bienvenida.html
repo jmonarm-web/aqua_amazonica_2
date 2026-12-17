@@ -1,0 +1,39 @@
+<section class="bienvenida" x-data>
+  <!-- Hero superior con overlay verde -->
+  <div class="bienvenida__hero">
+    <img src="assets/images/img_eda53a5237f7.webp" alt="" class="bienvenida__hero-img" />
+    <div class="bienvenida__hero-overlay"></div>
+
+    <!-- Logo central con animación de ondas -->
+    <div class="bienvenida__logo-wrap">
+      <span class="bienvenida__wave"></span>
+      <span class="bienvenida__wave bienvenida__wave--2"></span>
+      <span class="bienvenida__wave bienvenida__wave--3"></span>
+      <img src="assets/images/img_ac6600c46518.webp" alt="Logo Aqua Amazónica" class="bienvenida__logo" />
+    </div>
+  </div>
+
+  <!-- Sección inferior blanca -->
+  <div class="bienvenida__panel">
+    <h1 class="bienvenida__title">Aqua Amazónica</h1>
+    <p class="bienvenida__subtitle">Turismo hídrico sostenible</p>
+
+    <div class="bienvenida__divider"></div>
+
+    <p class="bienvenida__eyebrow">EXPLORA LA AMAZONÍA DEL ECUADOR</p>
+
+    <svg class="bienvenida__leaf" width="32" height="32" aria-hidden="true">
+      <use href="#icon-droplet"/>
+    </svg>
+
+    <button class="btn btn--primary btn--lg btn--full bienvenida__cta"
+            @click="localStorage.setItem('aqua_onboarded', 'true'); AquaRouter.go('/inicio')">
+      Comenzar
+      <svg class="btn__icon" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+    </button>
+
+    <p class="bienvenida__terms">
+      Al continuar aceptas nuestros <a href="#/" class="bienvenida__link">Términos de uso</a>
+    </p>
+  </div>
+</section>
